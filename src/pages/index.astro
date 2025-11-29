@@ -1,19 +1,132 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const cars = [
+    {
+        year: 1996,
+        make: "Toyota",
+        model: "Prado",
+        ownership: "2015 - 2017",
+        specs: "3.4L V6, 4WD, 180hp",
+        description: "The reliable workhorse. Went everywhere, did everything.",
+        images: [
+            "https://placehold.co/600x400/225522/FFFFFF/png?text=Prado+Front",
+            "https://placehold.co/600x400/225522/FFFFFF/png?text=Prado+Side",
+            "https://placehold.co/600x400/225522/FFFFFF/png?text=Prado+Interior"
+        ],
+        ratings: {
+            enjoyment: 7,
+            practicality: 9,
+            looks: 6,
+            overall: 7.5
+        }
+    },
+    {
+        year: 2005,
+        make: "BMW",
+        model: "530i Touring",
+        ownership: "2017 - 2020",
+        specs: "3.0L N52 Inline-6, 255hp, RWD",
+        description: "The ultimate driving machine... when it wasn't in the shop. Fantastic road trip car.",
+        images: [
+            "https://placehold.co/600x400/3333aa/FFFFFF/png?text=BMW+Touring",
+            "https://placehold.co/600x400/3333aa/FFFFFF/png?text=BMW+Rear",
+            "https://placehold.co/600x400/3333aa/FFFFFF/png?text=BMW+Engine"
+        ],
+        ratings: {
+            enjoyment: 9,
+            practicality: 8,
+            looks: 8,
+            overall: 8.5
+        }
+    },
+    {
+        year: 1991,
+        make: "Mercedes",
+        model: "SL500",
+        ownership: "2020 - Present",
+        specs: "5.0L V8, 322hp, Convertible",
+        description: "The classic cruiser. Turns heads and drinks gas.",
+        images: [
+            "https://placehold.co/600x400/aa3333/FFFFFF/png?text=SL500+Top+Down",
+            "https://placehold.co/600x400/aa3333/FFFFFF/png?text=SL500+Side",
+            "https://placehold.co/600x400/aa3333/FFFFFF/png?text=SL500+Interior"
+        ],
+        ratings: {
+            enjoyment: 10,
+            practicality: 3,
+            looks: 10,
+            overall: 9
+        }
+    }
+];
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Datboi Whips - O Shit Waddup!">
+    <div class="flex flex-col gap-12 py-10">
+        <section class="text-center space-y-4">
+            <h1 class="text-5xl font-extrabold text-primary">Here Come Datboi's Whips</h1>
+            <p class="text-xl italic text-gray-300">O shit waddup! Witness the history of wheels.</p>
+        </section>
+
+        <div class="flex flex-col gap-16">
+            {cars.map((car) => (
+                <article class="bg-gray-900/50 p-8 rounded-2xl border border-gray-800 shadow-xl overflow-hidden">
+                    <header class="mb-6 border-b border-gray-700 pb-4">
+                        <h2 class="text-3xl font-bold text-white mb-1">{car.year} {car.make} {car.model}</h2>
+                        <span class="text-primary font-mono text-sm uppercase tracking-wider">{car.ownership}</span>
+                    </header>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div class="grid grid-cols-2 gap-2">
+                                {car.images.map((img, index) => (
+                                    <img 
+                                        src={img} 
+                                        alt={`${car.make} ${car.model} view ${index + 1}`} 
+                                        class={`rounded-lg object-cover w-full h-40 hover:opacity-90 transition-opacity ${index === 0 ? 'col-span-2 h-64' : ''}`}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-400 mb-1">Specs</h3>
+                                    <p class="text-white font-mono">{car.specs}</p>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-400 mb-1">Notes</h3>
+                                    <p class="text-gray-300 leading-relaxed">{car.description}</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 bg-gray-800/50 p-6 rounded-xl">
+                                <h3 class="text-xl font-bold text-primary mb-4 border-b border-gray-700/50 pb-2">Datboi Rating</h3>
+                                <div class="grid grid-cols-2 gap-y-4 gap-x-8">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-400">Enjoyment</span>
+                                        <span class="font-bold text-white">{car.ratings.enjoyment}/10</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-400">Practicality</span>
+                                        <span class="font-bold text-white">{car.ratings.practicality}/10</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-400">Looks</span>
+                                        <span class="font-bold text-white">{car.ratings.looks}/10</span>
+                                    </div>
+                                    <div class="flex justify-between items-center pt-2 mt-2 border-t border-gray-700/50 col-span-2">
+                                        <span class="text-lg font-bold text-primary">Overall</span>
+                                        <span class="text-2xl font-black text-white">{car.ratings.overall}/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            ))}
+        </div>
+    </div>
 </Layout>
